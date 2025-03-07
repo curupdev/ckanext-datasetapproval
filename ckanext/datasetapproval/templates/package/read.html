@@ -83,7 +83,9 @@
 
 
       {% if pkg.get('state', '') is defined %}
-        {% if pkg.get('state', '').startswith('draft') %}
+        {% if pkg.get('state', '').startswith('active') %}
+          <span class="badge rounded-pill bg-primary">{{ _('Active') }}</span>
+        {% elif pkg.get('state', '').startswith('draft') %}
           <span class="badge rounded-pill bg-secondary">{{ _('Draft') }}</span>
         {% elif pkg.get('publishing_status', '').startswith('draft') %}
           <span class="badge rounded-pill bg-secondary">{{ _('Draft') }}</span>
