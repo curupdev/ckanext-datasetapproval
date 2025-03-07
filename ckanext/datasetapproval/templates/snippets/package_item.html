@@ -59,7 +59,9 @@
             {{ h.link_to(h.truncate(title, truncate_title), h.url_for('%s.read' % package.type, id=package.name)) }}
                 {% endblock %}
             {% block heading_meta %}
-                {% if package.get('state', '').startswith('draft') %}
+                {% if package.get('state', '').startswith('active') %}
+                    <span class="badge rounded-pill bg-primary">{{ _('Active') }}</span>
+                {% elif package.get('state', '').startswith('draft') %}
                     <span class="badge rounded-pill bg-secondary">{{ _('Draft') }}</span>
                 {% elif package.get('publishing_status', '').startswith('draft') %}
                     <span class="badge rounded-pill bg-primary">{{ _('Draft') }}</span>
